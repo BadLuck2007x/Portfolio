@@ -51,8 +51,8 @@ const CONFIG = {
       description: "A professional portfolio built using React and Tailwind CSS to showcase my projects, skills, and experience.",
       image: "https://placehold.co/600x400/1e0a3f/a855f7?text=Portfolio+Website",
       technologies: ["React.js", "Tailwind CSS","Github"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/BadLuck2007x",
+      liveUrl: "https://badluck2007x.github.io/Portfolio/",
+      githubUrl: "https://github.com/BadLuck2007x/Portfolio",
       featured: true
     }
   ],

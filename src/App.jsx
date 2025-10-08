@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import CONFIG from './Settings/Configure';
 import { 
-  Briefcase, Code, Terminal, Zap, Github, Linkedin, Mail, 
-  ArrowUpRight, Aperture, Star, ExternalLink, Download,
+  Briefcase, Code,  Github, Linkedin, Mail, Aperture, Star, ExternalLink, Download,
   MapPin, Calendar, ChevronDown, Sparkles
 } from 'lucide-react';
 
