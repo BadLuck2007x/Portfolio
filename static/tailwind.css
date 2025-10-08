@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Delius&family=Tektur:wght@400..900&display=swap');
+@import "tailwindcss";
+
+html{
+  scroll-behavior:smooth;
+}
+
+@layer utilities {
+  @keyframes shine {
+    0% {
+      left: -100px;
+    }
+    60% {
+      left: 100%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  .animate-shine {
+    animation: shine 1.5s ease-out infinite;
+  }
+}
+
+
+@keyframes autoRun {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(calc(-200px * 9));
+  }
+}
+
+.animate-autoRun {
+  animation: autoRun 20s linear infinite;
+}
+
+/* Pause animation on hover */
+.mask-linear:hover .animate-autoRun {
+  animation-play-state: paused;
+}
+
+/* Optional: Add grayscale effect on hover */
+.mask-linear:hover .animate-autoRun div {
+  filter: grayscale(1);
+}
+
+.mask-linear:hover .animate-autoRun div:hover {
+  filter: grayscale(0);
+}
+
+.mask-shadow {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+@theme{
+  --font-Tektur: 'Tektur', sans-serif;
+  --font-Delius: 'Delius', sans-serif;
+
+}
