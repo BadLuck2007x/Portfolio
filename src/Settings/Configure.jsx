@@ -6,6 +6,7 @@ const CONFIG = {
     title: "App Developer | Python, Django, Kotlin Compose, React Native",
     location: "West Bengal, India",
     email: "arpanbiswas2007x@gmail.com",
+    resume:"https://badluck2007x.github.io/Portfolio/resume.pdf",
     avatar: "https://avatars.githubusercontent.com/u/193128647?v=4",
     bio: "I am an app developer passionate about building cross-platform mobile and web applications. I specialize in Python (Django), Kotlin (Jetpack Compose), and SQLite, focusing on developing efficient, scalable, and user-friendly software.",
     social: {

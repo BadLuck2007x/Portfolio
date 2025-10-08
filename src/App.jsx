@@ -148,7 +148,7 @@ const HeroSection = () => {
               Contact Me
             </a>
             <a
-              href="/resume.pdf"
+              href={CONFIG.personal.resume}
               className="px-8 py-3 border border-purple-500/30 rounded-full text-white font-medium hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-500 transform hover:scale-105 flex items-center group bg-gradient-to-r from-purple-500/10 to-pink-500/10 hover:from-purple-500/20 hover:to-pink-500/20"
             >
               <Download className="w-5 h-5 mr-2 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1" />
