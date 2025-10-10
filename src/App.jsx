@@ -1,59 +1,22 @@
+import {GlowCard, SectionTitle, SectionWrapper,ButtonComponent} from './Components/AppComponents.jsx';
+import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from 'react';
-import CONFIG from './Settings/Configure';
+import {CONFIG} from './Settings/Configure';
 import { 
   Briefcase, Code,  Github, Linkedin, Mail, Aperture, Star, ExternalLink, Download,
   MapPin, Calendar, ChevronDown, Sparkles
 } from 'lucide-react';
 
-// ===== REUSABLE COMPONENTS =====
-const SectionWrapper = ({ children, className = '' }) => (
-  <section className={`py-20 lg:py-28 ${className}`}>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {children}
-    </div>
-  </section>
-);
 
-const SectionTitle = ({ title, subtitle, centered = false,id="" }) => (
-  <div className={`mb-16 ${centered ? 'text-center' : ''}`}>
-    {subtitle && (
-      <p className="text-purple-400 font-medium text-lg mb-2 tracking-wider">
-        {subtitle}
-      </p>
-    )}
-    <h2 id={id} className="text-4xl lg:text-5xl font-bold text-white">
-      {title}
-    </h2>
-    <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mt-4 mx-auto"></div>
-  </div>
-);
-
-const GlowCard = ({ 
-  children, 
-  className = '', 
-  hoverable = true,
-  ...props 
-}) => (
-  <div 
-    className={`
-      rounded-2xl p-6 backdrop-blur-sm bg-gray-900/50
-      border border-purple-500/20
-      bg-gradient-to-br from-purple-500/10 to-pink-500/10
-      transition-all duration-500 ease-out
-      ${hoverable ? 'hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30 hover:border-purple-500/40 hover:-translate-y-2' : ''}
-      ${className}
-    `}
-    {...props}
-  >
-    {children}
-  </div>
-);
+function scrollToSection(e, id) {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
 
 
-// ===== MAIN COMPONENTS =====
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -81,6 +44,7 @@ const Navbar = () => {
             <a 
               key={item} 
               href={`#${item}`}
+              onClick={(e) => scrollToSection(e, item)}
               className="text-gray-300 hover:text-purple-400 transition-all duration-300 relative group"
               style={{ transitionDelay: `${index * 100}ms` }}
             >
@@ -92,6 +56,7 @@ const Navbar = () => {
 
         <a
           href="#Contact"
+          onClick={(e) => scrollToSection(e, 'Contact')}
           className="px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full text-white font-medium hover:shadow-2xl hover:shadow-purple-500/40 transition-all duration-500 transform hover:scale-110 hover:-translate-y-1"
         >
           Get In Touch
@@ -142,6 +107,7 @@ const HeroSection = () => {
           <div className="flex flex-wrap gap-4">
             <a
               href="#Contact"
+              onClick={(e) => scrollToSection(e, 'Contact')}
               className="px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full text-white font-medium hover:shadow-2xl hover:shadow-purple-500/40 transition-all duration-500 transform hover:scale-110 hover:-translate-y-1 flex items-center group"
             >
               <Mail className="w-5 h-5 mr-2 transition-transform duration-300 group-hover:scale-125" />
@@ -338,8 +304,9 @@ const ExperienceSection = () => (
   </SectionWrapper>
 );
 
-const ProjectsSection = () => (
-  <SectionWrapper id="projects">
+const ProjectsSection = () => {
+  const navigate = useNavigate();
+  return (<SectionWrapper id="projects">
     <SectionTitle 
       title="Featured Projects" 
       subtitle="Some of my recent work"
@@ -408,9 +375,13 @@ const ProjectsSection = () => (
           </div>
         </GlowCard>
       ))}
+      
+    </div>
+    <div className="flex justify-center mt-12">
+        <ButtonComponent text="View More" onClick={() => { navigate('/store') }} />
     </div>
   </SectionWrapper>
-);
+);}
 
 const ContactSection = () => (
   <SectionWrapper id="contact" className="bg-gray-800/30 rounded-3xl backdrop-blur-sm">
