@@ -1,4 +1,29 @@
-import { Code } from 'lucide-react';
+import {  Star, Code, Smartphone, Server, Terminal, LayoutGrid } from 'lucide-react'; 
+
+const ProjectManager= [
+    {
+      title: "Personal Portfolio Website",
+      description: "A professional portfolio built using React and Tailwind CSS to showcase my projects, skills, and experience.",
+      image: "https://placehold.co/600x400/1e0a3f/a855f7?text=Portfolio+Website",
+      technologies: ["React.js", "Tailwind CSS","Github"],
+      liveUrl: "https://badluck2007x.github.io/Portfolio/",
+      githubUrl: "https://github.com/BadLuck2007x/Portfolio",
+      category: "Web Development",
+      featured: true
+    }
+]
+
+const Categories = [
+  { id: 'all', name: 'All Apps', icon: LayoutGrid, color: 'from-purple-500 to-pink-500', count: ProjectManager.length },
+  { id: 'featured', name: 'Featured', icon: Star, color: 'from-purple-500 to-indigo-500', count: ProjectManager.filter(p => p.featured).length },
+  { id: 'Web Development', name: 'Web Apps', icon: Code, color: 'from-blue-500 to-cyan-500', count: ProjectManager.filter(p => p.category === 'Web Development').length },
+  { id: 'Android Development', name: 'Android Apps', icon: Smartphone, color: 'from-green-500 to-emerald-500', count: ProjectManager.filter(p => p.category === 'Android Development').length },
+  { id: 'Backend Development', name: 'Backend & APIs', icon: Server, color: 'from-orange-500 to-red-500', count: ProjectManager.filter(p => p.category === 'Backend Development').length },
+  { id: 'Terminal Tools', name: 'Terminal Tools', icon: Terminal, color: 'from-yellow-500 to-amber-500', count: ProjectManager.filter(p => p.category === 'Terminal Tools').length }
+];
+
+
+const bestProjects = (ProjectManager.length <= 3) ? ProjectManager : ProjectManager.filter(project => project.featured).slice(0, 3);
 
 const CONFIG = {
   personal: {
@@ -6,6 +31,7 @@ const CONFIG = {
     title: "App Developer | Python, Django, Kotlin Compose, React Native",
     location: "West Bengal, India",
     email: "arpanbiswas2007x@gmail.com",
+    resume:"https://badluck2007x.github.io/Portfolio/resume.pdf",
     avatar: "https://avatars.githubusercontent.com/u/193128647?v=4",
     bio: "I am an app developer passionate about building cross-platform mobile and web applications. I specialize in Python (Django), Kotlin (Jetpack Compose), and SQLite, focusing on developing efficient, scalable, and user-friendly software.",
     social: {
@@ -45,17 +71,7 @@ const CONFIG = {
       icon: Code
     }
   ],
-  projects: [
-    {
-      title: "Personal Portfolio Website",
-      description: "A professional portfolio built using React and Tailwind CSS to showcase my projects, skills, and experience.",
-      image: "https://placehold.co/600x400/1e0a3f/a855f7?text=Portfolio+Website",
-      technologies: ["React.js", "Tailwind CSS","Github"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/BadLuck2007x",
-      featured: true
-    }
-  ],
+  projects: bestProjects,
   journey: {
     experiance1: `As an aspiring app developer, I’ve built several personal projects to strengthen my understanding of mobile and web technologies. My main goal is to create fast, efficient, and modern applications for real-world use.`,
     experiance2: `I focus primarily on Python (Django) for backend development and Kotlin (Jetpack Compose) for mobile apps, while integrating React and Tailwind CSS for beautiful, responsive user interfaces.`   ,
@@ -64,4 +80,4 @@ const CONFIG = {
   }
 };
 
-export default CONFIG;
+export { CONFIG, ProjectManager, Categories };
