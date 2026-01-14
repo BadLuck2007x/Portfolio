@@ -2,9 +2,9 @@
 
 
 const Wheel=()=>(<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-     viewBox="0 0 24 24" fill="none" stroke="currentColor"
-     strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-     className="lucide lucide-aperture w-8 h-8 text-white">
+  viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+  className="lucide lucide-aperture w-8 h-8" style={{ color: 'var(--color-on-primary)' }}>
   <circle cx="12" cy="12" r="10" />
   <path d="m14.31 8 5.74 9.94" />
   <path d="M9.69 8h11.48" />
