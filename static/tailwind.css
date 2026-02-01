@@ -1,11 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Delius&family=Tektur:wght@400..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Delius&family=Tektur:wght@400..900&display=swap");
 @import "tailwindcss";
 
-html{
-  scroll-behavior:smooth;
+html {
+  scroll-behavior: smooth;
 }
 
 @layer utilities {
+  /* Shine Animation */
   @keyframes shine {
     0% {
       left: -100px;
@@ -18,31 +19,54 @@ html{
     }
   }
 
+  /* Fade In Up Animation (Moved from App.js) */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Gradient Animation (Moved from App.js) */
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
   .animate-shine {
     animation: shine 1.5s ease-out infinite;
   }
-}
 
-
-@keyframes autoRun {
-  from {
-    transform: translateX(100%);
+  .animate-gradient {
+    animation: gradient 3s ease infinite;
+    background-size: 200% 200%;
   }
-  to {
-    transform: translateX(calc(-200px * 9));
+
+  .animate-autoRun {
+    animation: autoRun 20s linear infinite;
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out forwards;
   }
 }
 
-.animate-autoRun {
-  animation: autoRun 20s linear infinite;
-}
-
-/* Pause animation on hover */
+/* Custom Component Classes */
 .mask-linear:hover .animate-autoRun {
   animation-play-state: paused;
 }
 
-/* Optional: Add grayscale effect on hover */
 .mask-linear:hover .animate-autoRun div {
   filter: grayscale(1);
 }
@@ -52,11 +76,74 @@ html{
 }
 
 .mask-shadow {
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
 }
-@theme{
-  --font-Tektur: 'Tektur', sans-serif;
-  --font-Delius: 'Delius', sans-serif;
 
+@layer utilities {
+  :root {
+    --font-Tektur: "Tektur", sans-serif;
+    --font-Delius: "Delius", sans-serif;
+  }
+}
+
+@keyframes ios-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.wheel-container svg {
+  animation: ios-spin 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform; /* Tells the browser to optimize this */
+}
+
+*,
+*::before,
+*::after {
+  cursor: none !important;
+}
+
+@keyframes float-slow {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(30px, -40px) rotate(3deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+@keyframes float-reverse {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-30px, 40px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+.animate-float-slow {
+  animation: float-slow 35s infinite;
+}
+.animate-float-reverse {
+  animation: float-reverse 40s infinite;
 }
